@@ -1,0 +1,33 @@
+{
+  "frames": 321,
+  "pattern": "frame_%04d.jpg",
+  "width": 1280,
+  "height": 720,
+  "stops": [
+    {
+      "index": 0,
+      "name": "Boshlanish",
+      "progress": 0.0
+    },
+    {
+      "index": 80,
+      "name": "Milliy shirinliklar",
+      "progress": 0.25
+    },
+    {
+      "index": 160,
+      "name": "Shokolad & Trufel",
+      "progress": 0.5
+    },
+    {
+      "index": 240,
+      "name": "Sovg'abop qadoqlar",
+      "progress": 0.75
+    },
+    {
+      "index": 320,
+      "name": "Grand Showcase",
+      "progress": 1.0
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "brand": "ALI SHIRINLIKLARI",
+  "tagline": "Milliy ta'm, zamonaviy taqdimot",
+  "location": "Asaka dehqon bozori, Har kuni 07:00 – 18:00",
+  "telegram": "https://t.me/ali_9959955",
+  "phone": "+998 99 995 99 55",
+  "categories": [
+    {
+      "id": "milliy",
+      "stopIndex": 35,
+      "title": "Milliy Shirinliklar",
+      "subtitle": "Asaka an'anaviy retseptlari va tabiiy tog' asali",
+      "products": [
+        {
+          "id": "baklava",
+          "name": "Pista paxlava",
+          "price": "55 000 so'm",
+          "priceNum": 55000,
+          "weight": "350 g",
+          "image": "assets/catalog/baklava/pistachio-baklava.png",
+          "ingredients": "Pista, yong'oq, asal, yupqa qatlama xamir",
+          "bestseller": true,
+          "badge": "Xaridorgir"
+        },
+        {
+          "id": "chakchak",
+          "name": "Asaka chak-chak",
+          "price": "40 000 so'm",
+          "priceNum": 40000,
+          "weight": "300 g",
+          "image": "assets/catalog/chakchak/asaka-chakchak.png",
+          "ingredients": "Toza asal, mayin xamir, bodom",
+          "bestseller": true,
+          "badge": "Klassika"
+        },
+        {
+          "id": "halva",
+          "name": "Bodomli halva",
+          "price": "50 000 so'm",
+          "priceNum": 50000,
+          "weight": "300 g",
+          "image": "assets/catalog/gifts/ali-gift-box.png",
+          "ingredients": "Bodom, kunjut, karamel",
+          "bestseller": false,
+          "badge": "An'anaviy"
+        }
+      ]
+    },
+    {
+      "id": "shokolad",
+      "stopIndex": 70,
+      "title": "Shokolad & Desertlar",
+      "subtitle": "Belgiya shokoladi, anor va saralangan yong'oqlar",
+      "products": [
+        {
+          "id": "qurma",
+          "name": "Shokoladli qurma",
+          "price": "65 000 so'm",
+          "priceNum": 65000,
+          "weight": "250 g",
+          "image": "assets/catalog/chocolate/hero-sweets.png",
+          "ingredients": "Madina qurmasi, qora shokolad, bodom",
+          "bestseller": false,
+          "badge": "Premium"
+        },
+        {
+          "id": "truffle",
+          "name": "Anorli trufel",
+          "price": "70 000 so'm",
+          "priceNum": 70000,
+          "weight": "180 g",
+          "image": "assets/catalog/gifts/ali-gift-box.png",
+          "ingredients": "Qora shokolad, anor sharbati, maydalangan pista",
+          "bestseller": true,
+          "badge": "Eksklyuziv"
+        },
+        {
+          "id": "drazhe",
+          "name": "Karamel draje",
+          "price": "45 000 so'm",
+          "priceNum": 45000,
+          "weight": "200 g",
+          "image": "assets/catalog/chocolate/hero-sweets.png",
+          "ingredients": "Qovurilgan yong'oq, qaymoqli karamel, kakao",
+          "bestseller": false,
+          "badge": "Nafis"
+        }
+      ]
+    },
+    {
+      "id": "qadoqlash",
+      "stopIndex": 105,
+      "title": "Sovg'abop Qutilar & Lentalar",
+      "subtitle": "Bespoke packaging, ipak lenta va tabriknomalar",
+      "products": [
+        {
+          "id": "guest-box",
+          "name": "Mehmon qutisi",
+          "price": "180 000 so'm",
+          "priceNum": 180000,
+          "weight": "1 kg",
+          "image": "assets/catalog/gifts/ali-gift-box.png",
+          "ingredients": "8 turdagi eng saralangan shirinliklar to'plami",
+          "bestseller": false,
+          "badge": "Mehmonbop"
+        },
+        {
+          "id": "gift-set",
+          "name": "Shaxsiy sovg'a to'plami",
+          "price": "120 000 so'm",
+          "priceNum": 120000,
+          "weight": "700 g",
+          "image": "assets/catalog/chakchak/asaka-chakchak.png",
+          "ingredients": "Xohishingizga ko'ra maxsus qadoq va tabriknoma",
+          "bestseller": false,
+          "badge": "Sovg'a"
+        }
+      ]
+    },
+    {
+      "id": "grand",
+      "stopIndex": 140,
+      "title": "Grand Vitrina & To'liq Kolleksiya",
+      "subtitle": "Mehmon dasturxoni va unutilmas sovg'alar cho'qqisi",
+      "products": [
+        {
+          "id": "premium-box",
+          "name": "Ali Premium Box",
+          "price": "320 000 so'm",
+          "priceNum": 320000,
+          "weight": "1.6 kg",
+          "image": "assets/catalog/gifts/ali-gift-box.png",
+          "ingredients": "Barcha premium shirinliklar, hashamatli qadoq va oltin lenta",
+          "bestseller": true,
+          "badge": "VIP To'plam"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Madina A.",
+      "city": "Asaka",
+      "text": "Paxlavasi juda mayin, qadoqlanishi esa sovg'a uchun ayni muddao!"
+    },
+    {
+      "name": "Dilshod T.",
+      "city": "Andijon",
+      "text": "Mehmon qutisini oldik. Hamma ta'mlar yangi, bezagi ham juda chiroyli."
+    },
+    {
+      "name": "Malika R.",
+      "city": "Asaka",
+      "text": "Chak-chakning asali me'yorida — bir o'tirishda oilaviy tugatdik."
+    }
+  ]
+}

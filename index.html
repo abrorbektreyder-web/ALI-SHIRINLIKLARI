@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>ALI SHIRINLIKLARI — Milliy ta'm, zamonaviy taqdimot</title>
+  <meta name="description" content="Asaka dehqon bozoridagi milliy va shokoladli premium shirinliklar bo'ylab interaktiv 3D sayohat.">
+  <meta name="theme-color" content="#0d0b09">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0d0b09;
+      --bg-card: rgba(20, 16, 12, 0.92);
+      --card-border: rgba(212, 175, 55, 0.35);
+      --gold-primary: #d4af37;
+      --gold-light: #f5e2a3;
+      --gold-dark: #997821;
+      --emerald: #1c3b2b;
+      --text-main: #f5f2eb;
+      --text-muted: #a89f91;
+      --accent: #c98a3c;
+      --font-display: 'Cinzel', serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: clip;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2.5rem;
+      background: linear-gradient(to bottom, rgba(13,11,9,0.95) 0%, rgba(13,11,9,0) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--gold-primary);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #000;
+      font-weight: 600;
+      padding: 0.6rem 1.4rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-gold:hover, .btn-gold:active {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
+    }
+
+    /* SCROLL HERO TRACK */
+    .roomwalk-track {
+      position: relative;
+      height: 480vh;
+      width: 100%;
+      background: var(--bg-dark);
+    }
+
+    .roomwalk-sticky {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0d0b09;
+      z-index: 10;
+    }
+
+    /* 3D PARALLAX ROOM STAGE (GPU Accelerated) */
+    .hero-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .room-layer {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      will-change: transform, opacity;
+      transform: translate3d(0,0,0) scale(1);
+    }
+
+    .room-layer.layer-0 {
+      background-image: url('assets/walk/establishing.jpg');
+      opacity: 1;
+    }
+    .room-layer.layer-1 {
+      background-image: url('assets/walk/stop1.jpg');
+    }
+    .room-layer.layer-2 {
+      background-image: url('assets/walk/stop2.jpg');
+    }
+    .room-layer.layer-3 {
+      background-image: url('assets/walk/stop3.jpg');
+    }
+    .room-layer.layer-4 {
+      background-image: url('assets/walk/stop4.jpg');
+    }
+
+    #walk-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 2;
+      object-fit: cover;
+    }
+
+    .vignette-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background: radial-gradient(circle at center, transparent 40%, rgba(13,11,9,0.7) 100%),
+                  linear-gradient(to top, rgba(13,11,9,0.85) 0%, transparent 20%),
+                  linear-gradient(to bottom, rgba(13,11,9,0.6) 0%, transparent 15%);
+    }
+
+    /* INTRO OVERLAY */
+    .hero-intro-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 15;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      max-width: 680px;
+      width: 90%;
+      padding: 2.5rem;
+      background: rgba(13, 11, 9, 0.88);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    }
+
+    .hero-intro-card.hidden {
+      opacity: 0;
+      transform: translate(-50%, -40%) scale(0.95);
+      pointer-events: none;
+    }
+
+    .intro-badge {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      border-radius: 50px;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .intro-title {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      line-height: 1.2;
+      color: #fff;
+      margin-bottom: 1rem;
+      letter-spacing: 0.03em;
+    }
+
+    .intro-text {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+    }
+
+    .scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--gold-primary);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: pulseUpDown 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseUpDown {
+      0%, 100% { transform: translateY(0); opacity: 0.8; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+
+    /* PROOF STOP CARDS */
+    .stop-card-container {
+      position: absolute;
+      right: 6%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 420px;
+      max-width: 90vw;
+      z-index: 25;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      transform: translateY(-46%) scale(0.96);
+    }
+
+    .stop-card-container.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) scale(1);
+    }
+
+    .proof-card {
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 1.75rem;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+
+    .stop-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .stop-num {
+      font-family: var(--font-display);
+      color: var(--gold-primary);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .stop-badge {
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold-light);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .stop-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: #fff;
+      margin-bottom: 0.35rem;
+    }
+
+    .stop-subtitle {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+      line-height: 1.4;
+    }
+
+    /* REAL PHOTOGRAPH PROOF GRID */
+    .proof-image-wrapper {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #1a1510;
+    }
+
+    .proof-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .proof-image-wrapper:hover .proof-img {
+      transform: scale(1.05);
+    }
+
+    .proof-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .product-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 1.25rem;
+    }
+
+    .product-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+    }
+
+    .product-weight {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .stop-ingredients {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .stop-ingredients span {
+      color: #dfd8cb;
+    }
+
+    .stop-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn-stop-order {
+      flex: 1;
+      padding: 0.75rem;
+      text-align: center;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #000;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border-radius: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+
+    .btn-stop-order:hover, .btn-stop-order:active {
+      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-stop-more {
+      padding: 0.75rem 1rem;
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-size: 0.85rem;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+    }
+
+    .btn-stop-more:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    /* TIMELINE DOCK AT BOTTOM */
+    .walk-dock {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      background: rgba(18, 14, 10, 0.90);
+      border: 1px solid var(--card-border);
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .dock-stops {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .dock-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .dock-dot:hover, .dock-dot:active {
+      background: var(--gold-light);
+      transform: scale(1.3);
+    }
+
+    .dock-dot.active {
+      background: var(--gold-primary);
+      box-shadow: 0 0 12px var(--gold-primary);
+      transform: scale(1.4);
+    }
+
+    .dock-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    /* SEAMLESS TRANSITION TO CATALOGUE */
+    .section-catalogue {
+      position: relative;
+      background: #0d0b09;
+      padding: 6rem 2rem;
+      z-index: 10;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .cat-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .sec-kicker {
+      color: var(--gold-primary);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .sec-desc {
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+    }
+
+    .grid-products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 5rem;
+    }
+
+    .prod-card {
+      background: #14110e;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .prod-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 175, 55, 0.4);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    .prod-thumb-box {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: #1c1813;
+    }
+
+    .prod-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .prod-card:hover .prod-thumb {
+      transform: scale(1.08);
+    }
+
+    .prod-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(212, 175, 55, 0.9);
+      color: #000;
+      font-weight: 700;
+      font-size: 0.7rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .prod-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prod-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: #fff;
+      margin-bottom: 0.35rem;
+    }
+
+    .prod-ingr {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .prod-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .prod-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+    }
+
+    .btn-buy-card {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--card-border);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-buy-card:hover {
+      background: var(--gold-primary);
+      color: #000;
+      border-color: var(--gold-primary);
+    }
+
+    /* PROOF STRIP & REVIEWS */
+    .proof-banner {
+      background: linear-gradient(135deg, rgba(28,59,43,0.4), rgba(22,18,14,0.8));
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 24px;
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-bottom: 5rem;
+      text-align: center;
+    }
+
+    .banner-stat-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      color: var(--gold-primary);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .banner-stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* REVIEWS SECTION */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 5rem;
+    }
+
+    .review-card {
+      background: #14110e;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .review-quote {
+      font-size: 0.95rem;
+      color: #e3ded6;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .review-author {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    .rev-name {
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .rev-loc {
+      color: var(--text-muted);
+    }
+
+    /* FOOTER */
+    .footer {
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      padding: 4rem 2rem 2rem;
+      background: #080706;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      color: var(--gold-primary);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.1em;
+    }
+
+    .footer-claim {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-meta {
+      font-size: 0.75rem;
+      color: #665f55;
+      margin-top: 3rem;
+    }
+
+    /* ORDER MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #17130f;
+      border: 1px solid var(--gold-primary);
+      border-radius: 24px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-desc {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: #0d0b09;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus {
+      border-color: var(--gold-primary);
+    }
+
+    .btn-submit-order {
+      width: 100%;
+      padding: 0.9rem;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      border: none;
+      border-radius: 12px;
+      color: #000;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    /* RESPONSIVE (< 768px) */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0.85rem 1.25rem;
+        background: rgba(13, 11, 9, 0.96);
+      }
+      .brand-title {
+        font-size: 1.05rem;
+        letter-spacing: 0.1em;
+      }
+      .brand-sub {
+        font-size: 0.6rem;
+      }
+      .nav-links {
+        gap: 0.75rem;
+      }
+      .nav-link {
+        display: none;
+      }
+      .btn-gold {
+        padding: 0.45rem 1rem;
+        font-size: 0.75rem;
+      }
+
+      .hero-intro-card {
+        width: 92%;
+        max-width: 380px;
+        padding: 1.5rem 1.25rem;
+        border-radius: 20px;
+      }
+      .intro-title {
+        font-size: 1.65rem;
+        line-height: 1.25;
+        margin-bottom: 0.75rem;
+      }
+      .intro-text {
+        font-size: 0.85rem;
+        line-height: 1.5;
+        margin-bottom: 1.25rem;
+      }
+      .scroll-hint {
+        font-size: 0.75rem;
+      }
+
+      .stop-card-container {
+        left: 4%;
+        right: 4%;
+        width: auto;
+        max-width: 100%;
+        top: auto;
+        bottom: 5rem;
+        transform: translateY(20px) scale(0.96);
+      }
+      .stop-card-container.active {
+        transform: translateY(0) scale(1);
+      }
+      .proof-card {
+        padding: 1.15rem;
+        border-radius: 20px;
+        background: rgba(18, 14, 11, 0.94);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+      }
+      .stop-header {
+        margin-bottom: 0.35rem;
+      }
+      .stop-title {
+        font-size: 1.15rem;
+        margin-bottom: 0.15rem;
+      }
+      .stop-subtitle {
+        font-size: 0.75rem;
+        margin-bottom: 0.6rem;
+        line-height: 1.35;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .proof-image-wrapper {
+        height: 110px;
+        margin-bottom: 0.6rem;
+        border-radius: 12px;
+      }
+      .product-meta-row {
+        padding-top: 0.4rem;
+        margin-bottom: 0.6rem;
+      }
+      .product-price {
+        font-size: 1.05rem;
+      }
+      .product-weight {
+        font-size: 0.72rem;
+      }
+      .stop-ingredients {
+        font-size: 0.72rem;
+        margin-bottom: 0.75rem;
+      }
+      .stop-actions {
+        gap: 0.5rem;
+      }
+      .btn-stop-order {
+        padding: 0.65rem;
+        font-size: 0.8rem;
+        border-radius: 10px;
+      }
+      .btn-stop-more {
+        padding: 0.65rem 0.85rem;
+        font-size: 0.78rem;
+        border-radius: 10px;
+      }
+
+      .walk-dock {
+        bottom: 1rem;
+        padding: 0.45rem 1rem;
+        gap: 0.6rem;
+        width: 92%;
+        max-width: 340px;
+        justify-content: space-between;
+      }
+      .dock-stops {
+        gap: 0.5rem;
+      }
+      .dock-dot {
+        width: 10px;
+        height: 10px;
+      }
+      .dock-label {
+        font-size: 0.68rem;
+      }
+
+      .section-catalogue {
+        padding: 4rem 1.25rem;
+      }
+      .sec-title {
+        font-size: 1.75rem;
+      }
+      .grid-products {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .proof-banner {
+        grid-template-columns: 1fr 1fr;
+        padding: 1.75rem 1rem;
+        gap: 1.25rem;
+      }
+      .banner-stat-num {
+        font-size: 1.6rem;
+      }
+      .banner-stat-label {
+        font-size: 0.7rem;
+      }
+      .modal-box {
+        padding: 1.75rem 1.25rem;
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <a href="#" class="brand">
+      <span class="brand-title">ALI SHIRINLIKLARI</span>
+      <span class="brand-sub">Asaka • 07:00 – 18:00</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#roomwalk" class="nav-link">Virtual Prohod</a>
+      <a href="#catalogue" class="nav-link">Katalog</a>
+      <a href="#about" class="nav-link">Biz Haqimizda</a>
+      <button class="btn-gold" onclick="openOrderModal('Umumiy buyurtma')">
+        Buyurtma berish
+      </button>
+    </nav>
+  </header>
+
+  <!-- ROOMWALK SCROLL HERO -->
+  <div class="roomwalk-track" id="roomwalk">
+    <div class="roomwalk-sticky">
+      
+      <!-- GPU ACCELERATED 3D PARALLAX ROOM STAGE (Zero Fail) -->
+      <div class="hero-stage">
+        <div class="room-layer layer-0" id="layer-0"></div>
+        <div class="room-layer layer-1" id="layer-1"></div>
+        <div class="room-layer layer-2" id="layer-2"></div>
+        <div class="room-layer layer-3" id="layer-3"></div>
+        <div class="room-layer layer-4" id="layer-4"></div>
+      </div>
+
+      <canvas id="walk-canvas"></canvas>
+      <div class="vignette-overlay"></div>
+
+      <!-- HERO INTRO STAGE (0: Boshlanish / Overview) -->
+      <div class="hero-intro-card" id="intro-card">
+        <span class="intro-badge">Virtual Shourum</span>
+        <h1 class="intro-title">Milliy ta'mning<br>yangi nafasi.</h1>
+        <p class="intro-text">
+          Pista, asal, yong'oq va Belgiya shokoladi uyg'unligidagi eksklyuziv shirinliklar bo'ylab sayohat qiling.
+        </p>
+        <div class="scroll-hint">
+          <span>Sayohat qilish uchun pastga suring</span> ↓
+        </div>
+      </div>
+
+      <!-- STOP 1: MILLIY SHIRINLIKLAR (01-to'xtash) -->
+      <div class="stop-card-container" id="stop-1">
+        <div class="proof-card">
+          <div class="stop-header">
+            <span class="stop-num">01 / 04 TO'XTASH</span>
+            <span class="stop-badge">An'anaviy</span>
+          </div>
+          <h2 class="stop-title">Pista Paxlava & Chak-Chak</h2>
+          <p class="stop-subtitle">Yupqa qatlama xamir, maydalangan pista va tabiiy tog' asali.</p>
+          <div class="proof-image-wrapper">
+            <img src="assets/catalog/baklava/pistachio-baklava.png" alt="Pista Paxlava" class="proof-img">
+            <div class="proof-tag">Haqiqiy mahsulot surati</div>
+          </div>
+          <div class="product-meta-row">
+            <div>
+              <div class="product-price">55 000 so'm</div>
+              <div class="product-weight">350 g qadoqda</div>
+            </div>
+            <div class="stop-badge">Xaridorgir</div>
+          </div>
+          <div class="stop-ingredients">
+            Tarkibi: <span>Pista, asal, yong'oq, qatlama xamir</span>
+          </div>
+          <div class="stop-actions">
+            <button class="btn-stop-order" onclick="openOrderModal('Pista paxlava (55 000 so'm)')">Buyurtma qilish</button>
+            <a href="#catalogue" class="btn-stop-more">Barchasi →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- STOP 2: SHOKOLAD & TRUFELLAR (02-to'xtash) -->
+      <div class="stop-card-container" id="stop-2">
+        <div class="proof-card">
+          <div class="stop-header">
+            <span class="stop-num">02 / 04 TO'XTASH</span>
+            <span class="stop-badge">Premium</span>
+          </div>
+          <h2 class="stop-title">Shokoladli Qurma & Trufel</h2>
+          <p class="stop-subtitle">Madina saralangan qurmasi, anor sharbati va Belgiya qora shokoladi.</p>
+          <div class="proof-image-wrapper">
+            <img src="assets/catalog/chocolate/hero-sweets.png" alt="Shokoladli Qurma" class="proof-img">
+            <div class="proof-tag">Haqiqiy mahsulot surati</div>
+          </div>
+          <div class="product-meta-row">
+            <div>
+              <div class="product-price">65 000 so'm</div>
+              <div class="product-weight">250 g qadoqda</div>
+            </div>
+            <div class="stop-badge">Eksklyuziv</div>
+          </div>
+          <div class="stop-ingredients">
+            Tarkibi: <span>Qurma, qora shokolad, bodom, anor</span>
+          </div>
+          <div class="stop-actions">
+            <button class="btn-stop-order" onclick="openOrderModal('Shokoladli qurma (65 000 so'm)')">Buyurtma qilish</button>
+            <a href="#catalogue" class="btn-stop-more">Barchasi →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- STOP 3: SOVG'ABOP QADOQLASH (03-to'xtash) -->
+      <div class="stop-card-container" id="stop-3">
+        <div class="proof-card">
+          <div class="stop-header">
+            <span class="stop-num">03 / 04 TO'XTASH</span>
+            <span class="stop-badge">Sovg'abop</span>
+          </div>
+          <h2 class="stop-title">Mehmon Qutisi & Lentalar</h2>
+          <p class="stop-subtitle">To'ylar, bayramlar va qadrli insonlar uchun maxsus saralangan to'plam.</p>
+          <div class="proof-image-wrapper">
+            <img src="assets/catalog/gifts/ali-gift-box.png" alt="Mehmon Qutisi" class="proof-img">
+            <div class="proof-tag">Haqiqiy mahsulot surati</div>
+          </div>
+          <div class="product-meta-row">
+            <div>
+              <div class="product-price">180 000 so'm</div>
+              <div class="product-weight">1 kg assorti to'plam</div>
+            </div>
+            <div class="stop-badge">Mehmonbop</div>
+          </div>
+          <div class="stop-ingredients">
+            Tarkibi: <span>8 xil premium shirinliklar majmuasi</span>
+          </div>
+          <div class="stop-actions">
+            <button class="btn-stop-order" onclick="openOrderModal('Mehmon qutisi (180 000 so'm)')">Buyurtma qilish</button>
+            <a href="#catalogue" class="btn-stop-more">Barchasi →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- STOP 4: GRAND SHOWCASE (04-to'xtash) -->
+      <div class="stop-card-container" id="stop-4">
+        <div class="proof-card">
+          <div class="stop-header">
+            <span class="stop-num">04 / 04 TO'XTASH</span>
+            <span class="stop-badge">VIP Kolleksiya</span>
+          </div>
+          <h2 class="stop-title">Ali Premium Box</h2>
+          <p class="stop-subtitle">Eng hashamatli qadoq, oltin lenta va to'liq ta'mlar uyg'unligi.</p>
+          <div class="proof-image-wrapper">
+            <img src="assets/catalog/gifts/ali-gift-box.png" alt="Ali Premium Box" class="proof-img">
+            <div class="proof-tag">Haqiqiy mahsulot surati</div>
+          </div>
+          <div class="product-meta-row">
+            <div>
+              <div class="product-price">320 000 so'm</div>
+              <div class="product-weight">1.6 kg Grand Box</div>
+            </div>
+            <div class="stop-badge">VIP Sovg'a</div>
+          </div>
+          <div class="stop-ingredients">
+            Tarkibi: <span>To'liq saralangan premium kolleksiya</span>
+          </div>
+          <div class="stop-actions">
+            <button class="btn-stop-order" onclick="openOrderModal('Ali Premium Box (320 000 so'm)')">Buyurtma qilish</button>
+            <a href="#catalogue" class="btn-stop-more">Katalogga o'tish ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIMELINE DOCK (5 ta asosiy qadam) -->
+      <div class="walk-dock">
+        <div class="dock-stops">
+          <div class="dock-dot active" id="dot-0" onclick="jumpToStop(0)" title="Umumiy reja"></div>
+          <div class="dock-dot" id="dot-1" onclick="jumpToStop(1)" title="1: Paxlava"></div>
+          <div class="dock-dot" id="dot-2" onclick="jumpToStop(2)" title="2: Shokolad"></div>
+          <div class="dock-dot" id="dot-3" onclick="jumpToStop(3)" title="3: Qadoqlash"></div>
+          <div class="dock-dot" id="dot-4" onclick="jumpToStop(4)" title="4: Grand Box"></div>
+        </div>
+        <span class="dock-label" id="dock-status">Shourum: Boshlanish</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: STORE CATALOGUE -->
+  <section class="section-catalogue" id="catalogue">
+    <div class="cat-container">
+      
+      <div class="section-header">
+        <div class="sec-kicker">Bizning Mahsulotlar</div>
+        <h2 class="sec-title">Har bir ta'mda mukammallik</h2>
+        <p class="sec-desc">O'zingizga ma'qul bo'lgan shirinlikni tanlang yoki to'g'ridan-to'g'ri buyurtma bering.</p>
+      </div>
+
+      <div class="grid-products">
+        
+        <!-- ITEM 1 -->
+        <div class="prod-card">
+          <div class="prod-thumb-box">
+            <img src="assets/catalog/baklava/pistachio-baklava.png" alt="Pista paxlava" class="prod-thumb">
+            <span class="prod-badge">Xaridorgir</span>
+          </div>
+          <div class="prod-body">
+            <h3 class="prod-name">Pista Paxlava</h3>
+            <p class="prod-ingr">Pista, yong'oq, tabiiy tog' asali, yupqa qatlama xamir (350 g)</p>
+            <div class="prod-footer">
+              <span class="prod-price">55 000 so'm</span>
+              <button class="btn-buy-card" onclick="openOrderModal('Pista paxlava')">Buyurtma</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 2 -->
+        <div class="prod-card">
+          <div class="prod-thumb-box">
+            <img src="assets/catalog/chakchak/asaka-chakchak.png" alt="Asaka chak-chak" class="prod-thumb">
+            <span class="prod-badge">Klassika</span>
+          </div>
+          <div class="prod-body">
+            <h3 class="prod-name">Asaka Chak-Chak</h3>
+            <p class="prod-ingr">Asal, mayin qovurilgan xamir, bodom (300 g)</p>
+            <div class="prod-footer">
+              <span class="prod-price">40 000 so'm</span>
+              <button class="btn-buy-card" onclick="openOrderModal('Asaka chak-chak')">Buyurtma</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 3 -->
+        <div class="prod-card">
+          <div class="prod-thumb-box">
+            <img src="assets/catalog/chocolate/hero-sweets.png" alt="Shokoladli qurma" class="prod-thumb">
+            <span class="prod-badge">Nafis</span>
+          </div>
+          <div class="prod-body">
+            <h3 class="prod-name">Shokoladli Qurma</h3>
+            <p class="prod-ingr">Madina qurmasi, qora shokolad, bodom (250 g)</p>
+            <div class="prod-footer">
+              <span class="prod-price">65 000 so'm</span>
+              <button class="btn-buy-card" onclick="openOrderModal('Shokoladli qurma')">Buyurtma</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 4 -->
+        <div class="prod-card">
+          <div class="prod-thumb-box">
+            <img src="assets/catalog/gifts/ali-gift-box.png" alt="Anorli trufel" class="prod-thumb">
+            <span class="prod-badge">Eksklyuziv</span>
+          </div>
+          <div class="prod-body">
+            <h3 class="prod-name">Anorli Trufel</h3>
+            <p class="prod-ingr">Qora shokolad, anor, maydalangan pista (180 g)</p>
+            <div class="prod-footer">
+              <span class="prod-price">70 000 so'm</span>
+              <button class="btn-buy-card" onclick="openOrderModal('Anorli trufel')">Buyurtma</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 5 -->
+        <div class="prod-card">
+          <div class="prod-thumb-box">
+            <img src="assets/catalog/gifts/ali-gift-box.png" alt="Mehmon qutisi" class="prod-thumb">
+            <span class="prod-badge">To'plam</span>
+          </div>
+          <div class="prod-body">
+            <h3 class="prod-name">Mehmon Qutisi</h3>
+            <p class="prod-ingr">8 xil saralangan shirinliklar to'plami (1 kg)</p>
+            <div class="prod-footer">
+              <span class="prod-price">180 000 so'm</span>
+              <button class="btn-buy-card" onclick="openOrderModal('Mehmon qutisi')">Buyurtma</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 6 -->
+        <div class="prod-card">
+          <div class="prod-thumb-box">
+            <img src="assets/catalog/gifts/ali-gift-box.png" alt="Ali Premium Box" class="prod-thumb">
+            <span class="prod-badge">VIP</span>
+          </div>
+          <div class="prod-body">
+            <h3 class="prod-name">Ali Premium Box</h3>
+            <p class="prod-ingr">Premium qadoq, lenta, to'liq assortiment (1.6 kg)</p>
+            <div class="prod-footer">
+              <span class="prod-price">320 000 so'm</span>
+              <button class="btn-buy-card" onclick="openOrderModal('Ali Premium Box')">Buyurtma</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PROOF BANNER -->
+      <div class="proof-banner" id="about">
+        <div>
+          <div class="banner-stat-num">100%</div>
+          <div class="banner-stat-label">Tabiiy Masalliqlar</div>
+        </div>
+        <div>
+          <div class="banner-stat-num">07:00 – 18:00</div>
+          <div class="banner-stat-label">Har kuni Asaka bozorida</div>
+        </div>
+        <div>
+          <div class="banner-stat-num">8+</div>
+          <div class="banner-stat-label">Noyob Shirinlik Turi</div>
+        </div>
+        <div>
+          <div class="banner-stat-num">4.9 ★</div>
+          <div class="banner-stat-label">Mijozlar Bahosi</div>
+        </div>
+      </div>
+
+      <!-- REVIEWS -->
+      <div class="section-header" style="margin-bottom: 2.5rem;">
+        <div class="sec-kicker">Mijozlarimiz fikri</div>
+        <h2 class="sec-title">Har bir luqmada iliq xotira</h2>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <p class="review-quote">«Paxlavasi juda mayin, qadoqlanishi esa sovg'a uchun ayni muddao!»</p>
+          <div class="review-author">
+            <span class="rev-name">Madina A.</span>
+            <span class="rev-loc">Asaka</span>
+          </div>
+        </div>
+        <div class="review-card">
+          <p class="review-quote">«Mehmon qutisini oldik. Hamma ta'mlar yangi, bezagi ham juda chiroyli.»</p>
+          <div class="review-author">
+            <span class="rev-name">Dilshod T.</span>
+            <span class="rev-loc">Andijon</span>
+          </div>
+        </div>
+        <div class="review-card">
+          <p class="review-quote">«Chak-chakning asali me'yorida — bir o'tirishda oilaviy tugatdik.»</p>
+          <div class="review-author">
+            <span class="rev-name">Malika R.</span>
+            <span class="rev-loc">Asaka</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand">ALI SHIRINLIKLARI</div>
+    <p class="footer-claim">Milliy ta'm, zamonaviy taqdimot • Asaka dehqon bozori</p>
+    <button class="btn-gold" onclick="openOrderModal('Umumiy buyurtma')">
+      Telegram orqali bog'lanish
+    </button>
+    <p class="footer-meta">
+      © 2026 ALI SHIRINLIKLARI. Virtual prohod va interaktiv taqdimot texnologiyasi.
+    </p>
+  </footer>
+
+  <!-- TELEGRAM ORDER MODAL -->
+  <div class="modal-backdrop" id="order-modal" onclick="closeOrderModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeOrderModal()">&times;</button>
+      <h3 class="modal-title">Buyurtma berish</h3>
+      <p class="modal-desc">Ma'lumotlaringizni kiriting va to'g'ridan-to'g'ri Telegram orqali bog'laning.</p>
+      
+      <form onsubmit="sendTelegramOrder(event)">
+        <div class="form-group">
+          <label class="form-label">Mahsulot</label>
+          <input type="text" id="order-product" class="form-input" readonly>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ismingiz</label>
+          <input type="text" id="order-name" class="form-input" placeholder="Ismingizni kiriting" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Telefon raqamingiz</label>
+          <input type="tel" id="order-phone" class="form-input" placeholder="+998 90 123 45 67" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Izoh yoki miqdor</label>
+          <input type="text" id="order-note" class="form-input" placeholder="Masalan: 2 quti, sovg'abop lenta bilan">
+        </div>
+        <button type="submit" class="btn-submit-order">
+          Telegram orqali yuborish →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DUAL-ENGINE ZERO-FAIL 3D SCRUBBER -->
+  <script>
+    (function () {
+      'use strict';
+
+      const scroller = document.getElementById('roomwalk');
+      const introCard = document.getElementById('intro-card');
+      const stop1 = document.getElementById('stop-1');
+      const stop2 = document.getElementById('stop-2');
+      const stop3 = document.getElementById('stop-3');
+      const stop4 = document.getElementById('stop-4');
+      const dockStatus = document.getElementById('dock-status');
+      const dots = [
+        document.getElementById('dot-0'),
+        document.getElementById('dot-1'),
+        document.getElementById('dot-2'),
+        document.getElementById('dot-3'),
+        document.getElementById('dot-4')
+      ];
+
+      const layers = [
+        document.getElementById('layer-0'),
+        document.getElementById('layer-1'),
+        document.getElementById('layer-2'),
+        document.getElementById('layer-3'),
+        document.getElementById('layer-4')
+      ];
+
+      const stopProgress = [0.0, 0.25, 0.50, 0.75, 1.0];
+      let targetProgress = 0;
+      let currentProgress = 0;
+
+      // Update 3D Layers with smooth parallax transformations & fades
+      function update3DLayers(p) {
+        // Segment 0: 0.0 -> 0.25 (Establishing to Stop 1)
+        if (p <= 0.25) {
+          const t = p / 0.25;
+          layers[0].style.opacity = (1 - t).toFixed(3);
+          layers[0].style.transform = `translate3d(${-t * 20}px, ${-t * 10}px, 0) scale(${(1.0 + t * 0.08).toFixed(3)})`;
+          
+          layers[1].style.opacity = t.toFixed(3);
+          layers[1].style.transform = `translate3d(${(1 - t) * 20}px, ${(1 - t) * 10}px, 0) scale(${(1.06 - t * 0.06).toFixed(3)})`;
+
+          layers[2].style.opacity = '0';
+          layers[3].style.opacity = '0';
+          layers[4].style.opacity = '0';
+        }
+        // Segment 1: 0.25 -> 0.50 (Stop 1 to Stop 2)
+        else if (p <= 0.50) {
+          const t = (p - 0.25) / 0.25;
+          layers[0].style.opacity = '0';
+          
+          layers[1].style.opacity = (1 - t).toFixed(3);
+          layers[1].style.transform = `translate3d(${t * 30}px, 0, 0) scale(${(1.0 + t * 0.05).toFixed(3)})`;
+
+          layers[2].style.opacity = t.toFixed(3);
+          layers[2].style.transform = `translate3d(${-(1 - t) * 30}px, 0, 0) scale(${(1.06 - t * 0.06).toFixed(3)})`;
+
+          layers[3].style.opacity = '0';
+          layers[4].style.opacity = '0';
+        }
+        // Segment 2: 0.50 -> 0.75 (Stop 2 to Stop 3)
+        else if (p <= 0.75) {
+          const t = (p - 0.50) / 0.25;
+          layers[0].style.opacity = '0';
+          layers[1].style.opacity = '0';
+
+          layers[2].style.opacity = (1 - t).toFixed(3);
+          layers[2].style.transform = `translate3d(${-t * 15}px, ${-t * 10}px, 0) scale(${(1.0 + t * 0.06).toFixed(3)})`;
+
+          layers[3].style.opacity = t.toFixed(3);
+          layers[3].style.transform = `translate3d(${(1 - t) * 15}px, ${(1 - t) * 10}px, 0) scale(${(1.06 - t * 0.06).toFixed(3)})`;
+
+          layers[4].style.opacity = '0';
+        }
+        // Segment 3: 0.75 -> 1.00 (Stop 3 to Stop 4)
+        else {
+          const t = Math.min(1.0, (p - 0.75) / 0.25);
+          layers[0].style.opacity = '0';
+          layers[1].style.opacity = '0';
+          layers[2].style.opacity = '0';
+
+          layers[3].style.opacity = (1 - t).toFixed(3);
+          layers[3].style.transform = `translate3d(${t * 25}px, 0, 0) scale(${(1.0 + t * 0.05).toFixed(3)})`;
+
+          layers[4].style.opacity = t.toFixed(3);
+          layers[4].style.transform = `translate3d(${-(1 - t) * 25}px, 0, 0) scale(${(1.05 - t * 0.05).toFixed(3)})`;
+        }
+
+        updateUI(p);
+      }
+
+      function updateActiveDot(index) {
+        dots.forEach((d, i) => {
+          if (i === index) d.classList.add('active');
+          else d.classList.remove('active');
+        });
+      }
+
+      function updateUI(p) {
+        if (p < 0.12) {
+          introCard.classList.remove('hidden');
+          stop1.classList.remove('active');
+          stop2.classList.remove('active');
+          stop3.classList.remove('active');
+          stop4.classList.remove('active');
+          dockStatus.innerText = 'Boshlanish: Shourum';
+          updateActiveDot(0);
+        } else if (p >= 0.15 && p < 0.38) {
+          introCard.classList.add('hidden');
+          stop1.classList.add('active');
+          stop2.classList.remove('active');
+          stop3.classList.remove('active');
+          stop4.classList.remove('active');
+          dockStatus.innerText = "1-to'xtash: Milliy shirinliklar";
+          updateActiveDot(1);
+        } else if (p >= 0.38 && p < 0.63) {
+          introCard.classList.add('hidden');
+          stop1.classList.remove('active');
+          stop2.classList.add('active');
+          stop3.classList.remove('active');
+          stop4.classList.remove('active');
+          dockStatus.innerText = "2-to'xtash: Shokolad & Trufellar";
+          updateActiveDot(2);
+        } else if (p >= 0.63 && p < 0.86) {
+          introCard.classList.add('hidden');
+          stop1.classList.remove('active');
+          stop2.classList.remove('active');
+          stop3.classList.add('active');
+          stop4.classList.remove('active');
+          dockStatus.innerText = "3-to'xtash: Sovg'abop qadoqlar";
+          updateActiveDot(3);
+        } else if (p >= 0.86) {
+          introCard.classList.add('hidden');
+          stop1.classList.remove('active');
+          stop2.classList.remove('active');
+          stop3.classList.remove('active');
+          stop4.classList.add('active');
+          dockStatus.innerText = "4-to'xtash: Ali Premium Box";
+          updateActiveDot(4);
+        }
+      }
+
+      function onScroll() {
+        const rect = scroller.getBoundingClientRect();
+        const travel = rect.height - window.innerHeight;
+        if (travel <= 0) return;
+        const raw = Math.max(0, Math.min(1, -rect.top / travel));
+        targetProgress = raw;
+      }
+
+      function renderLoop() {
+        const diff = targetProgress - currentProgress;
+        if (Math.abs(diff) > 0.0001) {
+          currentProgress += diff * 0.15;
+          update3DLayers(currentProgress);
+        }
+        requestAnimationFrame(renderLoop);
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('touchmove', onScroll, { passive: true });
+
+      onScroll();
+      update3DLayers(0);
+      requestAnimationFrame(renderLoop);
+
+      // Jump directly to stop
+      window.jumpToStop = function (stopIndex) {
+        const p = stopProgress[stopIndex];
+        const travel = scroller.offsetHeight - window.innerHeight;
+        const targetScroll = scroller.offsetTop + (travel * p);
+        window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+      };
+
+      // Modal functions
+      window.openOrderModal = function (productName) {
+        document.getElementById('order-product').value = productName || 'Tanlangan shirinlik';
+        document.getElementById('order-modal').classList.add('open');
+      };
+
+      window.closeOrderModal = function () {
+        document.getElementById('order-modal').classList.remove('open');
+      };
+
+      window.sendTelegramOrder = function (e) {
+        e.preventDefault();
+        const product = document.getElementById('order-product').value;
+        const name = document.getElementById('order-name').value;
+        const phone = document.getElementById('order-phone').value;
+        const note = document.getElementById('order-note').value;
+
+        const msg = `Assalomu alaykum!\n\nBuyurtma berish istagidaman:\n🍰 Mahsulot: ${product}\n👤 Ism: ${name}\n📞 Telefon: ${phone}\n📝 Izoh: ${note || 'Yo\'q'}`;
+        const url = `https://t.me/ali_9959955?text=${encodeURIComponent(msg)}`;
+        window.open(url, '_blank');
+        closeOrderModal();
+      };
+    })();
+  </script>
+</body>
+</html>
