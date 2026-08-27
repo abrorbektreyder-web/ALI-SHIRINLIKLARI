@@ -12,14 +12,14 @@
   <style>
     :root {
       --bg-dark: #0d0b09;
-      --bg-card: rgba(20, 16, 12, 0.92);
-      --card-border: rgba(212, 175, 55, 0.35);
+      --bg-card-glass: rgba(18, 14, 10, 0.48);
+      --card-border: rgba(212, 175, 55, 0.38);
       --gold-primary: #d4af37;
       --gold-light: #f5e2a3;
       --gold-dark: #997821;
       --emerald: #1c3b2b;
       --text-main: #f5f2eb;
-      --text-muted: #a89f91;
+      --text-muted: #d5cebf;
       --accent: #c98a3c;
       --font-display: 'Cinzel', serif;
       --font-sans: 'Plus Jakarta Sans', sans-serif;
@@ -53,9 +53,9 @@
       justify-content: space-between;
       align-items: center;
       padding: 1.25rem 2.5rem;
-      background: linear-gradient(to bottom, rgba(13,11,9,0.95) 0%, rgba(13,11,9,0) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: linear-gradient(to bottom, rgba(13,11,9,0.85) 0%, rgba(13,11,9,0) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       transition: all 0.3s ease;
     }
 
@@ -72,6 +72,7 @@
       letter-spacing: 0.15em;
       color: var(--gold-primary);
       text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
     }
 
     .brand-sub {
@@ -79,6 +80,7 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--text-muted);
+      text-shadow: 0 1px 6px rgba(0,0,0,0.6);
     }
 
     .nav-links {
@@ -94,6 +96,7 @@
       font-weight: 500;
       letter-spacing: 0.05em;
       transition: color 0.2s;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.6);
     }
 
     .nav-link:hover {
@@ -103,7 +106,7 @@
     .btn-gold {
       background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
       color: #000;
-      font-weight: 600;
+      font-weight: 700;
       padding: 0.6rem 1.4rem;
       border-radius: 999px;
       text-decoration: none;
@@ -116,11 +119,12 @@
       border: none;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
     }
 
     .btn-gold:hover, .btn-gold:active {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.45);
     }
 
     /* SCROLL HERO TRACK */
@@ -185,28 +189,18 @@
       background-image: url('assets/walk/stop4.jpg');
     }
 
-    #walk-canvas {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 2;
-      object-fit: cover;
-    }
-
+    /* ULTRA-LIGHT VIGNETTE: Keeps background bright and open */
     .vignette-overlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 3;
-      background: radial-gradient(circle at center, transparent 40%, rgba(13,11,9,0.7) 100%),
-                  linear-gradient(to top, rgba(13,11,9,0.85) 0%, transparent 20%),
-                  linear-gradient(to bottom, rgba(13,11,9,0.6) 0%, transparent 15%);
+      background: radial-gradient(circle at center, transparent 65%, rgba(13,11,9,0.38) 100%),
+                  linear-gradient(to top, rgba(13,11,9,0.55) 0%, transparent 22%),
+                  linear-gradient(to bottom, rgba(13,11,9,0.45) 0%, transparent 18%);
     }
 
-    /* INTRO OVERLAY */
+    /* INTRO CARD: TRANSLUCENT FROSTED GLASS (Allows 3D Room to shine) */
     .hero-intro-card {
       position: absolute;
       top: 50%;
@@ -215,15 +209,15 @@
       text-align: center;
       z-index: 15;
       transition: opacity 0.5s ease, transform 0.5s ease;
-      max-width: 680px;
-      width: 90%;
-      padding: 2.5rem;
-      background: rgba(13, 11, 9, 0.88);
+      max-width: 620px;
+      width: 88%;
+      padding: 2.25rem 2rem;
+      background: rgba(15, 12, 9, 0.38);
       border: 1px solid var(--card-border);
-      border-radius: 24px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+      border-radius: 28px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.15);
     }
 
     .hero-intro-card.hidden {
@@ -234,201 +228,158 @@
 
     .intro-badge {
       display: inline-block;
-      padding: 0.35rem 1rem;
-      background: rgba(212, 175, 55, 0.15);
+      padding: 0.35rem 1.1rem;
+      background: rgba(212, 175, 55, 0.22);
       border: 1px solid var(--gold-primary);
       color: var(--gold-light);
       border-radius: 50px;
       font-size: 0.75rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      margin-bottom: 1rem;
-      font-weight: 600;
+      margin-bottom: 1.1rem;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
     }
 
     .intro-title {
       font-family: var(--font-display);
-      font-size: 2.5rem;
+      font-size: 2.6rem;
       line-height: 1.2;
       color: #fff;
       margin-bottom: 1rem;
       letter-spacing: 0.03em;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.8);
     }
 
     .intro-text {
-      color: var(--text-muted);
-      font-size: 1rem;
+      color: #f0ebe1;
+      font-size: 1.05rem;
       line-height: 1.6;
       margin-bottom: 1.75rem;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.8);
     }
 
     .scroll-hint {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      color: var(--gold-primary);
+      color: var(--gold-light);
       font-size: 0.85rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
+      font-weight: 600;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.8);
       animation: pulseUpDown 2s infinite ease-in-out;
     }
 
     @keyframes pulseUpDown {
-      0%, 100% { transform: translateY(0); opacity: 0.8; }
+      0%, 100% { transform: translateY(0); opacity: 0.85; }
       50% { transform: translateY(6px); opacity: 1; }
     }
 
-    /* PROOF STOP CARDS */
+    /* COMPACT SLEEK STOP CARDS (Zero obstruction of 3D Scene) */
     .stop-card-container {
       position: absolute;
-      right: 6%;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 420px;
+      right: 5%;
+      bottom: 5.5rem;
+      width: 400px;
       max-width: 90vw;
       z-index: 25;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.5s ease, transform 0.5s ease;
-      transform: translateY(-46%) scale(0.96);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(16px);
     }
 
     .stop-card-container.active {
       opacity: 1;
       pointer-events: auto;
-      transform: translateY(-50%) scale(1);
+      transform: translateY(0);
     }
 
     .proof-card {
-      background: var(--bg-card);
+      background: var(--bg-card-glass);
       border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 1.75rem;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.1);
+      border-radius: 22px;
+      padding: 1.35rem 1.5rem;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.12);
     }
 
     .stop-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
     }
 
     .stop-num {
       font-family: var(--font-display);
       color: var(--gold-primary);
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
     }
 
     .stop-badge {
-      background: rgba(212, 175, 55, 0.15);
-      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: rgba(212, 175, 55, 0.22);
+      border: 1px solid rgba(212, 175, 55, 0.5);
       color: var(--gold-light);
       padding: 0.2rem 0.6rem;
       border-radius: 6px;
       font-size: 0.7rem;
       font-weight: 600;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
     }
 
     .stop-title {
       font-family: var(--font-display);
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       color: #fff;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.25rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.7);
     }
 
     .stop-subtitle {
       color: var(--text-muted);
       font-size: 0.85rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 0.85rem;
       line-height: 1.4;
-    }
-
-    /* REAL PHOTOGRAPH PROOF GRID */
-    .proof-image-wrapper {
-      position: relative;
-      width: 100%;
-      height: 190px;
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 1.25rem;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: #1a1510;
-    }
-
-    .proof-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .proof-image-wrapper:hover .proof-img {
-      transform: scale(1.05);
-    }
-
-    .proof-tag {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      background: rgba(0,0,0,0.75);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      padding: 0.25rem 0.75rem;
-      border-radius: 50px;
-      font-size: 0.72rem;
-      color: var(--gold-light);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.6);
     }
 
     .product-meta-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 0.75rem;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      margin-bottom: 1.25rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 0.85rem;
     }
 
     .product-price {
       font-size: 1.25rem;
       font-weight: 700;
       color: var(--gold-primary);
+      text-shadow: 0 1px 8px rgba(0,0,0,0.6);
     }
 
     .product-weight {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
-    }
-
-    .stop-ingredients {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 1.25rem;
-      display: flex;
-      gap: 0.4rem;
-    }
-
-    .stop-ingredients span {
-      color: #dfd8cb;
     }
 
     .stop-actions {
       display: flex;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
 
     .btn-stop-order {
       flex: 1;
-      padding: 0.75rem;
+      padding: 0.65rem 1rem;
       text-align: center;
       background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
       color: #000;
@@ -439,47 +390,49 @@
       cursor: pointer;
       transition: all 0.2s;
       border: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     }
 
     .btn-stop-order:hover, .btn-stop-order:active {
-      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.4);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.45);
       transform: translateY(-2px);
     }
 
     .btn-stop-more {
-      padding: 0.75rem 1rem;
-      background: rgba(255,255,255,0.06);
+      padding: 0.65rem 0.95rem;
+      background: rgba(255,255,255,0.12);
       color: #fff;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       border-radius: 12px;
       text-decoration: none;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
       transition: background 0.2s;
       display: flex;
       align-items: center;
+      backdrop-filter: blur(8px);
     }
 
     .btn-stop-more:hover {
-      background: rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.22);
     }
 
     /* TIMELINE DOCK AT BOTTOM */
     .walk-dock {
       position: absolute;
-      bottom: 2rem;
+      bottom: 1.5rem;
       left: 50%;
       transform: translateX(-50%);
       z-index: 30;
       display: flex;
       align-items: center;
-      gap: 1.5rem;
-      background: rgba(18, 14, 10, 0.90);
+      gap: 1.25rem;
+      background: rgba(18, 14, 10, 0.55);
       border: 1px solid var(--card-border);
-      padding: 0.6rem 1.5rem;
+      padding: 0.55rem 1.4rem;
       border-radius: 50px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
     }
 
     .dock-stops {
@@ -491,7 +444,7 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.3);
       cursor: pointer;
       transition: all 0.3s ease;
       position: relative;
@@ -513,6 +466,7 @@
       color: var(--text-muted);
       letter-spacing: 0.05em;
       white-space: nowrap;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
     }
 
     /* SEAMLESS TRANSITION TO CATALOGUE */
@@ -521,7 +475,7 @@
       background: #0d0b09;
       padding: 6rem 2rem;
       z-index: 10;
-      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
     }
 
     .cat-container {
@@ -582,7 +536,7 @@
 
     .prod-thumb-box {
       position: relative;
-      height: 220px;
+      height: 230px;
       overflow: hidden;
       background: #1c1813;
     }
@@ -602,7 +556,7 @@
       position: absolute;
       top: 12px;
       right: 12px;
-      background: rgba(212, 175, 55, 0.9);
+      background: rgba(212, 175, 55, 0.95);
       color: #000;
       font-weight: 700;
       font-size: 0.7rem;
@@ -666,7 +620,7 @@
       border-color: var(--gold-primary);
     }
 
-    /* PROOF STRIP & REVIEWS */
+    /* PROOF BANNER */
     .proof-banner {
       background: linear-gradient(135deg, rgba(28,59,43,0.4), rgba(22,18,14,0.8));
       border: 1px solid rgba(212, 175, 55, 0.2);
@@ -861,7 +815,7 @@
     @media (max-width: 768px) {
       .navbar {
         padding: 0.85rem 1.25rem;
-        background: rgba(13, 11, 9, 0.96);
+        background: rgba(13, 11, 9, 0.8);
       }
       .brand-title {
         font-size: 1.05rem;
@@ -882,18 +836,19 @@
       }
 
       .hero-intro-card {
-        width: 92%;
-        max-width: 380px;
-        padding: 1.5rem 1.25rem;
-        border-radius: 20px;
+        width: 90%;
+        max-width: 360px;
+        padding: 1.6rem 1.25rem;
+        border-radius: 22px;
+        background: rgba(15, 12, 9, 0.38);
       }
       .intro-title {
-        font-size: 1.65rem;
+        font-size: 1.75rem;
         line-height: 1.25;
         margin-bottom: 0.75rem;
       }
       .intro-text {
-        font-size: 0.85rem;
+        font-size: 0.88rem;
         line-height: 1.5;
         margin-bottom: 1.25rem;
       }
@@ -906,21 +861,20 @@
         right: 4%;
         width: auto;
         max-width: 100%;
-        top: auto;
-        bottom: 5rem;
-        transform: translateY(20px) scale(0.96);
+        bottom: 4.4rem;
+        transform: translateY(12px);
       }
       .stop-card-container.active {
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
       }
       .proof-card {
-        padding: 1.15rem;
-        border-radius: 20px;
-        background: rgba(18, 14, 11, 0.94);
-        box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+        padding: 0.95rem 1.15rem;
+        border-radius: 18px;
+        background: rgba(15, 12, 9, 0.52);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
       }
       .stop-header {
-        margin-bottom: 0.35rem;
+        margin-bottom: 0.25rem;
       }
       .stop-title {
         font-size: 1.15rem;
@@ -928,60 +882,47 @@
       }
       .stop-subtitle {
         font-size: 0.75rem;
-        margin-bottom: 0.6rem;
+        margin-bottom: 0.5rem;
         line-height: 1.35;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-      .proof-image-wrapper {
-        height: 110px;
-        margin-bottom: 0.6rem;
-        border-radius: 12px;
       }
       .product-meta-row {
-        padding-top: 0.4rem;
-        margin-bottom: 0.6rem;
+        padding-top: 0.35rem;
+        margin-bottom: 0.55rem;
       }
       .product-price {
-        font-size: 1.05rem;
+        font-size: 1.1rem;
       }
       .product-weight {
         font-size: 0.72rem;
-      }
-      .stop-ingredients {
-        font-size: 0.72rem;
-        margin-bottom: 0.75rem;
       }
       .stop-actions {
         gap: 0.5rem;
       }
       .btn-stop-order {
-        padding: 0.65rem;
-        font-size: 0.8rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.78rem;
         border-radius: 10px;
       }
       .btn-stop-more {
-        padding: 0.65rem 0.85rem;
-        font-size: 0.78rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.75rem;
         border-radius: 10px;
       }
 
       .walk-dock {
         bottom: 1rem;
-        padding: 0.45rem 1rem;
+        padding: 0.4rem 0.9rem;
         gap: 0.6rem;
         width: 92%;
-        max-width: 340px;
+        max-width: 330px;
         justify-content: space-between;
       }
       .dock-stops {
-        gap: 0.5rem;
+        gap: 0.45rem;
       }
       .dock-dot {
-        width: 10px;
-        height: 10px;
+        width: 9px;
+        height: 9px;
       }
       .dock-label {
         font-size: 0.68rem;
@@ -1037,7 +978,7 @@
   <div class="roomwalk-track" id="roomwalk">
     <div class="roomwalk-sticky">
       
-      <!-- GPU ACCELERATED 3D PARALLAX ROOM STAGE (Zero Fail) -->
+      <!-- GPU ACCELERATED 3D PARALLAX ROOM STAGE (Full 3D Visibility) -->
       <div class="hero-stage">
         <div class="room-layer layer-0" id="layer-0"></div>
         <div class="room-layer layer-1" id="layer-1"></div>
@@ -1046,7 +987,6 @@
         <div class="room-layer layer-4" id="layer-4"></div>
       </div>
 
-      <canvas id="walk-canvas"></canvas>
       <div class="vignette-overlay"></div>
 
       <!-- HERO INTRO STAGE (0: Boshlanish / Overview) -->
@@ -1070,10 +1010,6 @@
           </div>
           <h2 class="stop-title">Pista Paxlava & Chak-Chak</h2>
           <p class="stop-subtitle">Yupqa qatlama xamir, maydalangan pista va tabiiy tog' asali.</p>
-          <div class="proof-image-wrapper">
-            <img src="assets/catalog/baklava/pistachio-baklava.png" alt="Pista Paxlava" class="proof-img">
-            <div class="proof-tag">Haqiqiy mahsulot surati</div>
-          </div>
           <div class="product-meta-row">
             <div>
               <div class="product-price">55 000 so'm</div>
@@ -1081,12 +1017,9 @@
             </div>
             <div class="stop-badge">Xaridorgir</div>
           </div>
-          <div class="stop-ingredients">
-            Tarkibi: <span>Pista, asal, yong'oq, qatlama xamir</span>
-          </div>
           <div class="stop-actions">
             <button class="btn-stop-order" onclick="openOrderModal('Pista paxlava (55 000 so'm)')">Buyurtma qilish</button>
-            <a href="#catalogue" class="btn-stop-more">Barchasi →</a>
+            <a href="#catalogue" class="btn-stop-more">Katalog →</a>
           </div>
         </div>
       </div>
@@ -1100,10 +1033,6 @@
           </div>
           <h2 class="stop-title">Shokoladli Qurma & Trufel</h2>
           <p class="stop-subtitle">Madina saralangan qurmasi, anor sharbati va Belgiya qora shokoladi.</p>
-          <div class="proof-image-wrapper">
-            <img src="assets/catalog/chocolate/hero-sweets.png" alt="Shokoladli Qurma" class="proof-img">
-            <div class="proof-tag">Haqiqiy mahsulot surati</div>
-          </div>
           <div class="product-meta-row">
             <div>
               <div class="product-price">65 000 so'm</div>
@@ -1111,12 +1040,9 @@
             </div>
             <div class="stop-badge">Eksklyuziv</div>
           </div>
-          <div class="stop-ingredients">
-            Tarkibi: <span>Qurma, qora shokolad, bodom, anor</span>
-          </div>
           <div class="stop-actions">
             <button class="btn-stop-order" onclick="openOrderModal('Shokoladli qurma (65 000 so'm)')">Buyurtma qilish</button>
-            <a href="#catalogue" class="btn-stop-more">Barchasi →</a>
+            <a href="#catalogue" class="btn-stop-more">Katalog →</a>
           </div>
         </div>
       </div>
@@ -1130,10 +1056,6 @@
           </div>
           <h2 class="stop-title">Mehmon Qutisi & Lentalar</h2>
           <p class="stop-subtitle">To'ylar, bayramlar va qadrli insonlar uchun maxsus saralangan to'plam.</p>
-          <div class="proof-image-wrapper">
-            <img src="assets/catalog/gifts/ali-gift-box.png" alt="Mehmon Qutisi" class="proof-img">
-            <div class="proof-tag">Haqiqiy mahsulot surati</div>
-          </div>
           <div class="product-meta-row">
             <div>
               <div class="product-price">180 000 so'm</div>
@@ -1141,12 +1063,9 @@
             </div>
             <div class="stop-badge">Mehmonbop</div>
           </div>
-          <div class="stop-ingredients">
-            Tarkibi: <span>8 xil premium shirinliklar majmuasi</span>
-          </div>
           <div class="stop-actions">
             <button class="btn-stop-order" onclick="openOrderModal('Mehmon qutisi (180 000 so'm)')">Buyurtma qilish</button>
-            <a href="#catalogue" class="btn-stop-more">Barchasi →</a>
+            <a href="#catalogue" class="btn-stop-more">Katalog →</a>
           </div>
         </div>
       </div>
@@ -1160,10 +1079,6 @@
           </div>
           <h2 class="stop-title">Ali Premium Box</h2>
           <p class="stop-subtitle">Eng hashamatli qadoq, oltin lenta va to'liq ta'mlar uyg'unligi.</p>
-          <div class="proof-image-wrapper">
-            <img src="assets/catalog/gifts/ali-gift-box.png" alt="Ali Premium Box" class="proof-img">
-            <div class="proof-tag">Haqiqiy mahsulot surati</div>
-          </div>
           <div class="product-meta-row">
             <div>
               <div class="product-price">320 000 so'm</div>
@@ -1171,12 +1086,9 @@
             </div>
             <div class="stop-badge">VIP Sovg'a</div>
           </div>
-          <div class="stop-ingredients">
-            Tarkibi: <span>To'liq saralangan premium kolleksiya</span>
-          </div>
           <div class="stop-actions">
             <button class="btn-stop-order" onclick="openOrderModal('Ali Premium Box (320 000 so'm)')">Buyurtma qilish</button>
-            <a href="#catalogue" class="btn-stop-more">Katalogga o'tish ↓</a>
+            <a href="#catalogue" class="btn-stop-more">Barchasi ↓</a>
           </div>
         </div>
       </div>
@@ -1195,7 +1107,7 @@
     </div>
   </div>
 
-  <!-- SECTION: STORE CATALOGUE -->
+  <!-- SECTION: STORE CATALOGUE (Full Product Photos Showcase) -->
   <section class="section-catalogue" id="catalogue">
     <div class="cat-container">
       
